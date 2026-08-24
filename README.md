@@ -87,8 +87,8 @@ expected by Codex, Pi, and Claude Code:
 - `~/.pi/agent/AGENTS.md`
 - `~/.claude/CLAUDE.md`
 
-Run the setup script to create those links and install the Claude Code commands
-and skills:
+Run the setup script to create those links, install the Pi Vim-mode package,
+and install the Claude Code commands and skills:
 
 ```bash
 ./setup-agents.sh

@@ -19,6 +19,12 @@ ln -sfn "$AGENTS_SOURCE" "$HOME/.pi/agent/AGENTS.md"
 ln -sfn "$AGENTS_SOURCE" "$CLAUDE_HOME/CLAUDE.md"
 echo "Linked global context for Codex, Pi, and Claude Code"
 
+# Install user-managed Pi packages. Pi owns the package files and records the
+# enabled package in ~/.pi/agent/settings.json; the package itself is not vendored.
+if command -v pi >/dev/null 2>&1; then
+  pi install npm:pi-vimmode
+fi
+
 # --- Claude Code resources ---
 mkdir -p "$CLAUDE_HOME/skills" "$CLAUDE_HOME/commands"
 for cmd in "$CLAUDE_SOURCE"/commands/*.md; do
