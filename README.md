@@ -47,6 +47,36 @@ Plugins managed by [TPM](https://github.com/tmux-plugins/tpm):
 | tmux-floax | Floating pane toggle |
 | tmux-huckleberry | Git branch switcher |
 
+## Herdr
+
+[Herdr](https://herdr.dev) is the terminal workspace manager used in place of
+tmux for agent-driven work. Shared assets (layouts and themes) live in
+`common/.config/herdr-app/`; per-machine configuration lives in each platform
+package (`macos/` and `omarchy/`) because keybindings, theme, and settings
+differ by platform:
+
+- `~/.config/herdr/config.toml` — TUI configuration
+- `~/.config/herdr-app/` — desktop app settings, keybindings, layouts, themes
+
+Install the binary separately (it is not managed by Stow):
+
+```bash
+# macOS
+brew install herdr
+brew install --cask herdr-app   # desktop app (optional)
+
+# Omarchy
+sudo pacman -S herdr
+```
+
+Plugins are installed per machine via Herdr's plugin installer and are
+intentionally not tracked here (`plugins.json` bakes in absolute paths):
+
+| Plugin | Platforms | Purpose |
+|--------|-----------|---------|
+| [tanshio.worktreeinclude](https://github.com/tanshio/herdr-worktreeinclude) | macOS | Copy gitignored files matching `.worktreeinclude` into new worktrees |
+| [dnzzl.automations](https://github.com/DnzzL/herdr-automations) | Omarchy | Cron-scheduled agent prompts |
+
 ## CLI Tools
 
 | Tool | Purpose |
@@ -98,9 +128,9 @@ Private skills, credentials, and other machine-specific agent state are intentio
 
 ## Repo Structure
 
-- `common/` — shared shell, Git, Tmux, Starship, and scripts
-- `macos/` — AeroSpace, Ghostty, and the macOS Neovim configuration
-- `omarchy/` — Hyprland, Omarchy Neovim, personal shell plugins, theme, and scripts
+- `common/` — shared shell, Git, Tmux, Starship, Herdr layouts/themes, and scripts
+- `macos/` — AeroSpace, Ghostty, Herdr, and the macOS Neovim configuration
+- `omarchy/` — Hyprland, Omarchy Neovim, Herdr, personal shell plugins, theme, and scripts
 - `agents/` — shared global agent context
 - `.claude/` — Claude Code commands and skills
 - `setup-agents.sh` — links shared agent context and Claude Code resources

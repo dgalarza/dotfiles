@@ -1,0 +1,21 @@
+onboarding = false
+[ui.toast]
+delivery = "system"
+
+[keys]
+toggle_sidebar = "prefix+p"
+
+[ui]
+show_agent_labels_on_pane_borders = false
+agent_panel_sort = "priority"
+
+[ui.sound]
+enabled = false
+
+[theme]
+# Inherit the palette that Omarchy applies to the outer terminal.
+name = "terminal"
+auto_switch = false
+
+[update]
+version_check = false

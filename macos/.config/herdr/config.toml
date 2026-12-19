@@ -1,0 +1,18 @@
+onboarding = false
+
+[ui.toast]
+delivery = "herdr"
+
+# Disable agent sound notifications (done / needs-attention chimes)
+[ui.sound]
+enabled = false
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[keys]
+# prefix+p collapses/expands the sidebar
+toggle_sidebar = "prefix+p"
+# prefix+p was previous_tab by default; move it out of the way
+previous_tab = "prefix+shift+h"
